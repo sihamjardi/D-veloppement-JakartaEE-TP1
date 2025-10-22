@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADD User</title>
+    <link rel="stylesheet" th:href="@{/styles.css}">
+</head>
+<body>
+<div class="page-wrapper">
+    <div class="container" role="form" aria-labelledby="form-heading">
+        <h1 id="form-heading" class="heading">ADD User</h1>
+
+        <form th:action="@{/adduser}" th:object="${user}" method="post" class="form" novalidate>
+            <label for="name" class="sr-only">Name</label>
+            <input class="input" type="text" th:field="*{name}" id="name" placeholder="Name" aria-label="Name">
+            <span class="error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></span>
+
+            <label for="email" class="sr-only">Email</label>
+            <input class="input" type="email" th:field="*{email}" id="email" placeholder="Email" aria-label="Email">
+            <span class="error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></span>
+
+            <input class="login-button" type="submit" value="Add User">
+        </form>
+    </div>
+</div>
+
+<!-- helper class to hide visually but keep accessible to screen readers -->
+<style>
+    .sr-only {
+      position: absolute !important;
+      width: 1px; height: 1px;
+      padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+    }
+</style>
+</body>
+</html>

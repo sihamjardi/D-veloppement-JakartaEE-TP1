@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Users</title>
+    <link rel="stylesheet" th:href="@{/styles.css}">
+
+</head>
+<body>
+
+    <div th:switch="${users}" >
+        <div class="container">
+            <h2 th:case="null" class="heading">No users yet!</h2>
+            <div th:case="*">
+                <h2 id="users-heading" class="heading">USERS</h2>
+                <table class="users-table" role="table" aria-label="Liste des utilisateurs">
+                    <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Edit</th>
+                        <th>Delete</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="user : ${users}">
+                        <td th:text="${user.name}"></td>
+                        <td th:text="${user.email}"></td>
+                        <td class="col-actions"><a th:href="@{/edit/{id}(id=${user.id})}" class="btn btn-edit">Edit</a>
+                        </td>
+                        <td class="col-actions"><a th:href="@{/delete/{id}(id=${user.id})}" class="btn btn-delete">Delete</a>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="table-footer">
+                <a href="/signup">Add a new user</a>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
+
+
